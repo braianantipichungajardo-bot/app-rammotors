@@ -1,5 +1,5 @@
-const CACHE_NAME = "ram-motors-cache-v1";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "ram-motors-cache-v2";
+const ASSETS = ["./", "./index.html", "./app.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -24,6 +24,6 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copia));
         return resp;
       })
-      .catch(() => caches.match(event.request).then((r) => r || caches.match("./index.html")))
+      .catch(() => caches.match(event.request).then((r) => r || caches.match("./app.html")))
   );
 });
