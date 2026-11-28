@@ -1,7 +1,7 @@
 {
   "name": "RAM Motors Stock",
   "short_name": "RAM Stock",
-  "start_url": "./app.html",
+  "start_url": "./app.html?v=3",
   "scope": "./",
   "display": "standalone",
   "background_color": "#101114",

@@ -643,7 +643,7 @@ main{padding:18px}
   <header>
     <div id="filtrosColapsables">
     <h1>RAM Motors <span style="color:var(--rojo)">·</span> Stock</h1>
-    <div class="sub" id="fechaGenerado">Actualizado: —</div>
+    <div class="sub" id="fechaGenerado" style="display:none">Actualizado: —</div>
     <div class="buscador">
       <input id="buscar" type="search" placeholder="Buscar marca, modelo, patente...">
       <button class="btn-icon" id="btnVista" title="Cambiar vista">▦</button>
@@ -699,7 +699,7 @@ main{padding:18px}
   <div class="stats">
     <div class="stat"><b id="rmStatAutos">—</b><span>Vehículos</span></div>
     <div class="stat"><b id="rmStatDesde">—</b><span>Precio desde</span></div>
-    <div class="stat"><b id="rmStatFecha">—</b><span>Actualizado</span></div>
+    <div class="stat" id="rmStatFechaBox" style="display:none"><b id="rmStatFecha">—</b><span>Actualizado</span></div>
     <a class="rm-wa" id="rmWa" href="https://wa.me/56975521258" target="_blank" rel="noopener">💬 Consultar stock</a>
   </div>
 </section>
@@ -2134,6 +2134,11 @@ function aplicarRestriccionesRol(){
   const fOrigen = document.getElementById('fOrigen');
   const fPropiedad = document.getElementById('fPropiedad');
   const logueado = estaLogueadoApp();
+
+  // La fecha de actualización del stock es información interna: solo la ve el administrador.
+  const veFechaStock = esAdmin();
+  document.getElementById('fechaGenerado').style.display = veFechaStock ? '' : 'none';
+  document.getElementById('rmStatFechaBox').style.display = veFechaStock ? '' : 'none';
 
   const puedeCotizar = logueado && (esAdmin() || tienePermiso('generar_cotizacion'));
 
