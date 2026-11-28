@@ -133,13 +133,14 @@
     .link:hover{text-decoration:underline}
 
     .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    @media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
     .card{
       background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
       overflow:hidden;display:flex;flex-direction:column;
       transition:transform .18s ease,border-color .18s ease;
     }
     .card:hover{transform:translateY(-3px);border-color:#454b55}
-    .card img{aspect-ratio:4/3;object-fit:cover;background:#0b0c0e;width:100%}
+    .card img{aspect-ratio:4/3;object-fit:cover;background:#0b0c0e;width:100%;height:auto;max-height:none}
     .card-body{padding:15px;display:flex;flex-direction:column;flex:1}
     .card-body h3{font-size:16px;margin:0 0 4px;line-height:1.3}
     .meta{color:var(--muted);font-size:13px;margin:0 0 10px}
@@ -379,6 +380,10 @@
           <h2>Estamos en Temuco</h2>
           <p class="sub">Visítanos o escríbenos. Estamos listos para ayudarte a encontrar tu próximo vehículo.</p>
           <div class="contact-list">
+            <div class="contact-item">
+              <span class="ico" aria-hidden="true">👤</span>
+              <div><span>Contacto</span><strong>Braian Antipichun Gajardo</strong><span>Ejecutivo de ventas</span></div>
+            </div>
             <div class="contact-item">
               <span class="ico" aria-hidden="true">📍</span>
               <div><span>Dirección</span><strong>O’Higgins 01017, Temuco, Chile</strong></div>
