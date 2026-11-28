@@ -1,14 +1,5 @@
-const CACHE_NAME = "ram-motors-cache-v2";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./app.html",
-  "./privacidad.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./logo.png"
-];
+const CACHE_NAME = "ram-motors-cache-v1";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -22,8 +13,8 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Red primero, caché de respaldo: trae el stock más nuevo con internet
-// y muestra la última versión guardada cuando no hay conexión.
+// Estrategia "red primero, caché de respaldo": si hay internet siempre trae el stock
+// más nuevo; si no hay internet, muestra la última versión guardada.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
