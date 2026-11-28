@@ -195,16 +195,7 @@
   #usuariosView{display:none;height:100vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
     padding:14px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:74px;}
   #usuariosView.abierto{display:block;}
-  #calculadoraView{display:none;height:100vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
-    padding:14px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:74px;}
-  #calculadoraView.abierto{display:block;}
-  .calc-resultado{background:var(--card);border:1px solid var(--borde);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
-  .calc-resultado .pct{font-size:17px;font-weight:800;color:var(--texto);}
-  .calc-resultado .pct-nombre{font-size:11px;color:var(--texto2);margin-left:6px;font-weight:600;}
-  .calc-resultado .fila{display:flex;justify-content:space-between;font-size:13px;color:var(--texto2);margin-top:6px;}
-  .calc-resultado .fila b{color:var(--texto);font-weight:700;}
-  .calc-resultado .ficticio{border-top:1px solid var(--borde);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-size:14.5px;}
-  .calc-resultado .ficticio b{color:var(--rojo);font-size:16px;}
+
   #usuariosView h1{font-size:19px;margin:4px 0 2px;color:var(--texto);}
   .usuario-card{background:var(--card);border:1px solid var(--borde);border-radius:12px;padding:14px;margin-bottom:10px;}
   .usuario-card .correo{font-weight:700;color:var(--texto);font-size:14px;}
@@ -892,7 +883,7 @@ main{padding:18px}
   <button id="navClientes" onclick="mostrarPagina('clientes')"><span class="ic">👥</span>Clientes</button>
   <button id="navLeads" onclick="mostrarPagina('leads')"><span class="ic">📋</span>Leads</button>
   <button id="navUsuarios" onclick="mostrarPagina('usuarios')"><span class="ic">🔑</span>Usuarios</button>
-  <button id="navCalc" onclick="mostrarPagina('calculadora')"><span class="ic">🧮</span>Ficticio</button>
+
   <button id="navCotizacionesWeb" onclick="mostrarPagina('cotizacionesweb')"><span class="ic">📄</span>Cotizaciones</button>
 </nav>
 
@@ -996,24 +987,6 @@ main{padding:18px}
   </div>
 </div>
 
-<div id="calculadoraView">
-  <h1>🧮 Precio ficticio</h1>
-  <div class="sub" style="color:var(--texto2);font-size:12.5px;margin-bottom:14px;">
-    El saldo a financiar queda fijo &mdash; acá tenés el precio de venta ficticio necesario para que ese saldo calce con cada % de pie declarado.
-  </div>
-  <div class="form-card">
-    <label>Precio de venta real</label>
-    <input id="calcPrecioRealApp" type="text" inputmode="numeric" placeholder="$ precio real" value="9.767.350">
-    <label>Pie real del cliente</label>
-    <input id="calcPieRealApp" type="text" inputmode="numeric" placeholder="$ pie real" value="3.500.000">
-  </div>
-  <div style="background:var(--card);border:1px solid var(--rojo);border-radius:12px;padding:12px 14px;margin-bottom:16px;">
-    <div style="font-size:11px;color:var(--texto2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">Saldo a financiar</div>
-    <div id="calcSaldoApp" style="font-size:22px;font-weight:800;color:var(--rojo);margin-top:2px;">$0</div>
-  </div>
-  <div class="section-title">Precio ficticio por % de pie</div>
-  <div id="calcResultadosApp"></div>
-</div>
 
 <div id="leadsView">
   <h1>Leads</h1>
@@ -2144,7 +2117,7 @@ const PERMISOS_APP = [
   { clave: "descargar_imagen_ig", label: "Descargar imagen para Instagram" },
   { clave: "acceso_clientes",     label: "Acceso a la pestaña Clientes" },
   { clave: "acceso_leads",        label: "Acceso a la pestaña Leads" },
-  { clave: "acceso_calculadora",  label: "Acceso a Precio ficticio" },
+
 ];
 
 function estaLogueadoApp(){
@@ -2223,7 +2196,7 @@ function aplicarRestriccionesRol(){
   const navClientes = document.getElementById('navClientes');
   const navLeads = document.getElementById('navLeads');
   const navUsuarios = document.getElementById('navUsuarios');
-  const navCalc = document.getElementById('navCalc');
+
   const navCotizacionesWeb = document.getElementById('navCotizacionesWeb');
   const btnVerTexto = document.getElementById('btnVerTexto');
   const btnDescargarImagenIG = document.getElementById('btnDescargarImagenIG');
@@ -2241,7 +2214,7 @@ function aplicarRestriccionesRol(){
   navClientes.style.display = (logueado && (esAdmin() || tienePermiso('acceso_clientes'))) ? '' : 'none';
   navLeads.style.display = (logueado && (esAdmin() || tienePermiso('acceso_leads'))) ? '' : 'none';
   navUsuarios.style.display = esAdmin() ? '' : 'none'; // solo vos administrás usuarios
-  navCalc.style.display = (logueado && (esAdmin() || tienePermiso('acceso_calculadora'))) ? '' : 'none';
+
   navCotizacionesWeb.style.display = esAdmin() ? '' : 'none'; // solo vos ves todas las cotizaciones
   btnVerTexto.style.display = (logueado && (esAdmin() || tienePermiso('ver_texto_publicar'))) ? '' : 'none';
   btnDescargarImagenIG.style.display = (logueado && (esAdmin() || tienePermiso('descargar_imagen_ig'))) ? '' : 'none';
@@ -2380,21 +2353,21 @@ function mostrarPagina(pagina){
   if (pagina === 'clientes' && !(esAdmin() || tienePermiso('acceso_clientes'))) return;
   if (pagina === 'leads' && !(esAdmin() || tienePermiso('acceso_leads'))) return;
   if (pagina === 'usuarios' && !esAdmin()) return; // solo el administrador principal
-  if (pagina === 'calculadora' && !(esAdmin() || tienePermiso('acceso_calculadora'))) return;
+
   if (pagina === 'cotizacionesweb' && !esAdmin()) return; // solo el administrador principal
   document.getElementById('navInicio').classList.toggle('activo', pagina === 'inicio');
   document.getElementById('navStock').classList.toggle('activo', pagina === 'stock');
   document.getElementById('navClientes').classList.toggle('activo', pagina === 'clientes');
   document.getElementById('navLeads').classList.toggle('activo', pagina === 'leads');
   document.getElementById('navUsuarios').classList.toggle('activo', pagina === 'usuarios');
-  document.getElementById('navCalc').classList.toggle('activo', pagina === 'calculadora');
+
   document.getElementById('navCotizacionesWeb').classList.toggle('activo', pagina === 'cotizacionesweb');
   document.getElementById('inicioView').classList.toggle('abierto', pagina === 'inicio');
   document.getElementById('app').style.display = pagina === 'stock' ? 'flex' : 'none';
   document.getElementById('clientesView').classList.toggle('abierto', pagina === 'clientes');
   document.getElementById('leadsView').classList.toggle('abierto', pagina === 'leads');
   document.getElementById('usuariosView').classList.toggle('abierto', pagina === 'usuarios');
-  document.getElementById('calculadoraView').classList.toggle('abierto', pagina === 'calculadora');
+
   document.getElementById('cotizacionesWebView').classList.toggle('abierto', pagina === 'cotizacionesweb');
   // Si venías de ver el detalle de un vehículo o una foto, ciérralos al cambiar de pestaña.
   document.getElementById('detalle').classList.remove('abierto');
@@ -2414,9 +2387,7 @@ function mostrarPagina(pagina){
   if (pagina === 'usuarios'){
     cargarUsuariosApp();
   }
-  if (pagina === 'calculadora'){
-    cargarCalculadoraApp();
-  }
+
   if (pagina === 'cotizacionesweb'){
     cargarCotizacionesWebApp();
   }
@@ -2765,58 +2736,6 @@ async function cargarCotizacionesWebApp(){
   }).join('');
 }
 
-let calcInicializadaApp = false;
-function fmtMoneyCalcApp(n){
-  if (n === null || n === undefined || isNaN(n)) return '-';
-  return '$' + Math.round(n).toLocaleString('es-CL');
-}
-function calcParseCLPApp(str){
-  if (!str) return 0;
-  const limpio = String(str).replace(/[^0-9]/g, '');
-  return limpio ? parseInt(limpio, 10) : 0;
-}
-function calcAdjuntarMilesApp(input){
-  input.addEventListener('input', () => {
-    const desdeElFinal = input.value.length - input.selectionStart;
-    const digitos = input.value.replace(/[^0-9]/g, '');
-    const formateado = digitos ? parseInt(digitos, 10).toLocaleString('es-CL') : '';
-    input.value = formateado;
-    const pos = Math.max(0, formateado.length - desdeElFinal);
-    input.setSelectionRange(pos, pos);
-    renderizarCalculadoraApp();
-  });
-}
-const CALC_PIES_APP = [
-  { pct: 20, nombre: 'mínimo' },
-  { pct: 35, nombre: 'estándar' },
-  { pct: 40, nombre: 'reforzado' },
-  { pct: 50, nombre: 'máximo' }
-];
-function cargarCalculadoraApp(){
-  if (!calcInicializadaApp){
-    calcAdjuntarMilesApp(document.getElementById('calcPrecioRealApp'));
-    calcAdjuntarMilesApp(document.getElementById('calcPieRealApp'));
-    calcInicializadaApp = true;
-  }
-  renderizarCalculadoraApp();
-}
-function renderizarCalculadoraApp(){
-  const precioReal = calcParseCLPApp(document.getElementById('calcPrecioRealApp').value);
-  const pieReal = calcParseCLPApp(document.getElementById('calcPieRealApp').value);
-  const saldo = precioReal - pieReal;
-  document.getElementById('calcSaldoApp').textContent = fmtMoneyCalcApp(saldo);
-  document.getElementById('calcResultadosApp').innerHTML = CALC_PIES_APP.map(p => {
-    const frac = p.pct / 100;
-    const ficticio = saldo / (1 - frac);
-    const pieFicticio = ficticio - saldo;
-    return `<div class="calc-resultado">
-      <span class="pct">${p.pct}%</span><span class="pct-nombre">${p.nombre}</span>
-      <div class="fila"><span>Saldo a financiar</span><b>${fmtMoneyCalcApp(saldo)}</b></div>
-      <div class="fila"><span>Pie ficticio</span><b>${fmtMoneyCalcApp(pieFicticio)}</b></div>
-      <div class="ficticio"><span>Precio ficticio</span><b>${fmtMoneyCalcApp(ficticio)}</b></div>
-    </div>`;
-  }).join('');
-}
 
 async function cargarUsuariosApp(){
   try{
