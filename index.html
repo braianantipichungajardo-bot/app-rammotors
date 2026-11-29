@@ -439,6 +439,10 @@
                 <input id="vVersion" name="version" type="text" placeholder="Ej: XEi 1.8" required>
               </div>
               <div class="campo">
+                <label for="vAnio">Año</label>
+                <input id="vAnio" name="anio" type="number" min="1950" max="2030" inputmode="numeric" placeholder="Ej: 2021" required>
+              </div>
+              <div class="campo">
                 <label for="vCaja">Caja</label>
                 <select id="vCaja" name="caja" required>
                   <option value="">Elige una opción</option>
@@ -450,7 +454,7 @@
                 <label for="vKm">Kilometraje</label>
                 <input id="vKm" name="kilometraje" type="number" min="0" inputmode="numeric" placeholder="Ej: 65000" required>
               </div>
-              <div class="campo">
+              <div class="campo" style="grid-column:1 / -1">
                 <label for="vPrecio">Precio referencia</label>
                 <input id="vPrecio" name="precio" type="number" min="0" inputmode="numeric" placeholder="Ej: 12000000" required>
               </div>
@@ -476,6 +480,10 @@
                 <input id="cVersion" name="version" type="text" placeholder="Ej: XEi 1.8" required>
               </div>
               <div class="campo">
+                <label for="cAnio">Año</label>
+                <input id="cAnio" name="anio" type="number" min="1950" max="2030" inputmode="numeric" placeholder="Ej: 2021" required>
+              </div>
+              <div class="campo">
                 <label for="cCaja">Caja</label>
                 <select id="cCaja" name="caja" required>
                   <option value="">Elige una opción</option>
@@ -487,7 +495,7 @@
                 <label for="cKm">Kilometraje</label>
                 <input id="cKm" name="kilometraje" type="number" min="0" inputmode="numeric" placeholder="Ej: 65000" required>
               </div>
-              <div class="campo">
+              <div class="campo" style="grid-column:1 / -1">
                 <label for="cPrecio">Precio piso que quieres recibir</label>
                 <input id="cPrecio" name="precio" type="number" min="0" inputmode="numeric" placeholder="Ej: 11000000" required>
               </div>
@@ -623,6 +631,7 @@
         'Marca: ' + valor(formVender, 'vMarca'),
         'Modelo: ' + valor(formVender, 'vModelo'),
         'Versión: ' + valor(formVender, 'vVersion'),
+        'Año: ' + valor(formVender, 'vAnio'),
         'Caja: ' + valor(formVender, 'vCaja'),
         'Kilometraje: ' + numero(valor(formVender, 'vKm'), ' km'),
         'Precio referencia: $' + numero(valor(formVender, 'vPrecio')),
@@ -641,6 +650,7 @@
         'Marca: ' + valor(formConsignar, 'cMarca'),
         'Modelo: ' + valor(formConsignar, 'cModelo'),
         'Versión: ' + valor(formConsignar, 'cVersion'),
+        'Año: ' + valor(formConsignar, 'cAnio'),
         'Caja: ' + valor(formConsignar, 'cCaja'),
         'Kilometraje: ' + numero(valor(formConsignar, 'cKm'), ' km'),
         'Precio piso que quiero recibir: $' + numero(valor(formConsignar, 'cPrecio')),
