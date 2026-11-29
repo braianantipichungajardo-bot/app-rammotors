@@ -766,6 +766,7 @@ main{padding:18px}
       <button class="btn-accion" id="btnConsultarWhatsapp" style="background:#25D366;color:#0a0a0a;font-weight:800;line-height:1.3;">💬 Consultar por este vehículo<br><span style="font-size:11px;font-weight:600;opacity:.75;">Contactar con ejecutivo</span></button>
       <button class="btn-accion" id="btnCotizarApp" style="background:var(--rojo);color:#fff;font-weight:800;">📄 Generar cotización</button>
       <button class="btn-accion btn-icono" id="btnDescargarFotos" title="Descargar todas las fotos">⬇</button>
+      <button class="btn-accion btn-icono" id="btnCompartirAuto" title="Compartir este vehículo">🔗</button>
     </div>
 
     <div class="confianza" id="bloqueConfianza">
@@ -1297,6 +1298,7 @@ function renderLista(out){
 }
 
 function guardarPrefs(){
+  if (window.__filtrosDesdeURL) return; // los links de la landing no deben quedar guardados
   localStorage.setItem('ram_prefs', JSON.stringify({
     buscar: document.getElementById('buscar').value,
     fMarca: document.getElementById('fMarca').value,
@@ -1328,7 +1330,7 @@ function restaurarPrefs(){
   }catch(e){}
 }
 
-function limpiarFiltrosApp(){
+function resetFiltrosInputs(){
   document.getElementById('buscar').value = '';
   document.getElementById('fMarca').value = '';
   document.getElementById('fCombustible').value = '';
@@ -1340,6 +1342,9 @@ function limpiarFiltrosApp(){
   document.getElementById('precioMax').value = '';
   document.getElementById('fAnioMin').value = '';
   document.getElementById('fAnioMax').value = '';
+}
+function limpiarFiltrosApp(){
+  resetFiltrosInputs();
   aplicarFiltros();
 }
 document.getElementById('btnLimpiarFiltrosApp').addEventListener('click', limpiarFiltrosApp);
@@ -1671,6 +1676,18 @@ function consultarPorWhatsapp(v){
 }
 document.getElementById('btnConsultarWhatsapp').addEventListener('click', ()=>{
   consultarPorWhatsapp(detalleActual);
+});
+
+document.getElementById('btnCompartirAuto').addEventListener('click', ()=>{
+  if (!detalleActual) return;
+  var base = location.href.split('?')[0].split('#')[0];
+  var pat = detalleActual.patente || detalleActual.id || '';
+  var url = base + '?auto=' + encodeURIComponent(pat);
+  var texto = 'Hola RAM Motors, me interesa este auto: ' +
+    [detalleActual.marca, detalleActual.modelo, detalleActual.version,
+     detalleActual.anio ? String(detalleActual.anio) : ''].filter(Boolean).join(' ') +
+    '\n' + url;
+  window.open('https://wa.me/56975521258?text=' + encodeURIComponent(texto), '_blank', 'noopener');
 });
 
 // =====================================================
@@ -2070,6 +2087,47 @@ document.getElementById('btnVista').textContent = vista === 'list' ? '☰' : (vi
   document.getElementById(id).addEventListener('change', aplicarFiltros);
 });
 
+// --- Links desde la landing: filtros por URL y ficha directa ---
+function aplicarFiltrosDesdeURL(){
+  try{
+    var p = new URLSearchParams(location.search);
+    var claves = ['q','precio_max','precio_min','anio_min','anio_max','marca','transmision','combustible'];
+    if (!claves.some(function(k){ return p.has(k); })) return;
+    resetFiltrosInputs();
+    window.__filtrosDesdeURL = true;
+    function poner(id, valor){
+      if (valor == null || valor === '') return;
+      var el = document.getElementById(id);
+      if (el) el.value = valor;
+    }
+    function soloNumeros(valor){
+      return (valor || '').replace(/[^0-9]/g, '');
+    }
+    poner('buscar', p.get('q'));
+    poner('precioMax', soloNumeros(p.get('precio_max')));
+    poner('precioMin', soloNumeros(p.get('precio_min')));
+    poner('fAnioMin', soloNumeros(p.get('anio_min')));
+    poner('fAnioMax', soloNumeros(p.get('anio_max')));
+    poner('fMarca', p.get('marca'));
+    poner('fTransmision', p.get('transmision'));
+    poner('fCombustible', p.get('combustible'));
+  }catch(e){}
+}
+
+function abrirAutoDesdeURL(){
+  try{
+    var p = new URLSearchParams(location.search);
+    var buscado = (p.get('auto') || '').trim().toUpperCase();
+    if (!buscado) return;
+    var encontrado = vehiculos.find(function(v){
+      return (v.patente || '').toUpperCase() === buscado ||
+             (v.id || '').toUpperCase() === buscado ||
+             (v.id || '').toUpperCase().includes(buscado);
+    });
+    if (encontrado) abrirDetalle(encontrado);
+  }catch(e){}
+}
+
 // --- Init ---
 document.getElementById('fechaGenerado').textContent = 'Actualizado: ' + (DATA.generado || '—') + `  ·  ${vehiculos.length} vehículos`;
 
@@ -2244,8 +2302,11 @@ function iniciarAppTrasLogin(){
   aplicarRestriccionesRol();
   initFiltros();
   restaurarPrefs();
+  aplicarFiltrosDesdeURL();
   aplicarFiltros();
+  window.__filtrosDesdeURL = false;
   mostrarPagina('stock');
+  abrirAutoDesdeURL();
 }
 
 function cambiarAccesoApp(){
