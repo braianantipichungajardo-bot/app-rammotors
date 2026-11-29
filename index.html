@@ -178,6 +178,24 @@
     .band p{margin:0;color:var(--muted);max-width:620px}
     .band .cta-row{margin:0;flex:0 0 auto}
 
+    .vender-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .form-card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:24px;display:flex;flex-direction:column;gap:14px;
+    }
+    .form-card h3{margin:0;font-size:20px;line-height:1.2}
+    .form-card .ventaja{margin:0;color:var(--green);font-size:14px;font-weight:750}
+    .form-card .detalle{margin:0;color:var(--muted);font-size:13.5px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .campo{display:flex;flex-direction:column;gap:6px}
+    .campo label{font-size:12.5px;color:var(--muted);font-weight:700}
+    .campo input,.campo select{
+      width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+      background:#0f1115;color:var(--text);font:inherit;font-size:14px;
+    }
+    .campo input:focus,.campo select:focus{outline:none;border-color:var(--red-soft)}
+    .form-card .btn{margin-top:auto;width:100%}
+
     .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
     .contact-list{display:grid;gap:12px;margin-top:20px}
     .contact-item{
@@ -201,7 +219,7 @@
     footer a:hover{color:var(--text)}
 
     @media (max-width:900px){
-      .hero-grid,.contact{grid-template-columns:1fr}
+      .hero-grid,.contact,.vender-grid{grid-template-columns:1fr}
       .cards,.grid-3,.steps{grid-template-columns:repeat(2,1fr)}
       .band{flex-direction:column;align-items:flex-start}
       .nav nav{display:none}
@@ -213,7 +231,7 @@
       .nav-cta .btn-ghost{display:none}
       .nav-cta .btn{padding:9px 12px;font-size:13px}
       .hero{padding:46px 0 40px}
-      .cards,.grid-3,.steps{grid-template-columns:1fr}
+      .cards,.grid-3,.steps,.form-grid{grid-template-columns:1fr}
       .band{padding:26px}
       .section{padding:50px 0}
       .section-head{align-items:flex-start;flex-direction:column}
@@ -238,6 +256,8 @@
         <a href="#por-que">Por qué RAM Motors</a>
         <a href="#como">Cómo funciona</a>
         <a href="#contacto">Contacto</a>
+        <a href="#vender">Vender mi auto</a>
+        <a href="#vender">Consignación</a>
       </nav>
       <div class="nav-cta">
         <a class="btn btn-ghost" href="app.html?v=3">Ver stock</a>
@@ -372,8 +392,92 @@
       </div>
     </section>
 
+    <section class="section alt" id="vender">
+      <div class="wrap">
+        <p class="kicker">Vende o consigna</p>
+        <h2>Tu auto, sin vueltas</h2>
+        <p class="sub">Completa los datos y te escribimos por WhatsApp con una propuesta concreta. Sin intermediarios y sin publicar tu vehículo por tu cuenta.</p>
 
-    <section class="section alt" id="contacto">
+        <div class="vender-grid" style="margin-top:28px">
+          <form class="form-card" id="formVender">
+            <h3>Vender mi auto</h3>
+            <p class="ventaja">✓ Recibe tu dinero de inmediato</p>
+            <p class="detalle">La forma rápida: evaluamos tu vehículo y cerramos la compra al momento.</p>
+            <div class="form-grid">
+              <div class="campo">
+                <label for="vMarca">Marca</label>
+                <input id="vMarca" name="marca" type="text" placeholder="Ej: Toyota" required>
+              </div>
+              <div class="campo">
+                <label for="vModelo">Modelo</label>
+                <input id="vModelo" name="modelo" type="text" placeholder="Ej: Corolla" required>
+              </div>
+              <div class="campo">
+                <label for="vVersion">Versión</label>
+                <input id="vVersion" name="version" type="text" placeholder="Ej: XEi 1.8" required>
+              </div>
+              <div class="campo">
+                <label for="vCaja">Caja</label>
+                <select id="vCaja" name="caja" required>
+                  <option value="">Elige una opción</option>
+                  <option value="Automática">Automática</option>
+                  <option value="Mecánica">Mecánica</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="vKm">Kilometraje</label>
+                <input id="vKm" name="kilometraje" type="number" min="0" inputmode="numeric" placeholder="Ej: 65000" required>
+              </div>
+              <div class="campo">
+                <label for="vPrecio">Precio referencia</label>
+                <input id="vPrecio" name="precio" type="number" min="0" inputmode="numeric" placeholder="Ej: 12000000" required>
+              </div>
+            </div>
+            <button class="btn btn-wa" type="submit">Enviar venta por WhatsApp</button>
+          </form>
+
+          <form class="form-card" id="formConsignar">
+            <h3>Consignación</h3>
+            <p class="ventaja">✓ Posibilidad de estafa: 0%</p>
+            <p class="detalle">Comparado a la compra, hay que esperar a que se venda, pero te ahorras estar mostrando el vehículo y la posibilidad de estafa es 0%.</p>
+            <div class="form-grid">
+              <div class="campo">
+                <label for="cMarca">Marca</label>
+                <input id="cMarca" name="marca" type="text" placeholder="Ej: Toyota" required>
+              </div>
+              <div class="campo">
+                <label for="cModelo">Modelo</label>
+                <input id="cModelo" name="modelo" type="text" placeholder="Ej: Corolla" required>
+              </div>
+              <div class="campo">
+                <label for="cVersion">Versión</label>
+                <input id="cVersion" name="version" type="text" placeholder="Ej: XEi 1.8" required>
+              </div>
+              <div class="campo">
+                <label for="cCaja">Caja</label>
+                <select id="cCaja" name="caja" required>
+                  <option value="">Elige una opción</option>
+                  <option value="Automática">Automática</option>
+                  <option value="Mecánica">Mecánica</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="cKm">Kilometraje</label>
+                <input id="cKm" name="kilometraje" type="number" min="0" inputmode="numeric" placeholder="Ej: 65000" required>
+              </div>
+              <div class="campo">
+                <label for="cPrecio">Precio piso que quieres recibir</label>
+                <input id="cPrecio" name="precio" type="number" min="0" inputmode="numeric" placeholder="Ej: 11000000" required>
+              </div>
+            </div>
+            <button class="btn btn-wa" type="submit">Enviar consignación por WhatsApp</button>
+          </form>
+        </div>
+        <p class="note">Te responderemos por WhatsApp con la evaluación y los siguientes pasos. Ningún formulario publica tus datos por sí solo.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
       <div class="wrap contact">
         <div>
           <p class="kicker">Contacto</p>
@@ -421,5 +525,60 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+  (function(){
+    var WHATSAPP = 'https://wa.me/56975521258?text=';
+
+    function valor(formulario, id){
+      var el = formulario.querySelector('#' + id);
+      return el && el.value.trim() ? el.value.trim() : '—';
+    }
+    function numero(valorTexto, sufijo){
+      var limpio = String(valorTexto).replace(/[^\d]/g, '');
+      if (!limpio) return '—';
+      return Number(limpio).toLocaleString('es-CL') + (sufijo || '');
+    }
+    function enviarWhatsapp(texto){
+      window.open(WHATSAPP + encodeURIComponent(texto), '_blank', 'noopener');
+    }
+
+    var formVender = document.getElementById('formVender');
+    formVender.addEventListener('submit', function(e){
+      e.preventDefault();
+      var linea = [
+        'Hola RAM Motors, quiero vender mi auto:',
+        '',
+        'Marca: ' + valor(formVender, 'vMarca'),
+        'Modelo: ' + valor(formVender, 'vModelo'),
+        'Versión: ' + valor(formVender, 'vVersion'),
+        'Caja: ' + valor(formVender, 'vCaja'),
+        'Kilometraje: ' + numero(valor(formVender, 'vKm'), ' km'),
+        'Precio referencia: $' + numero(valor(formVender, 'vPrecio')),
+        '',
+        'Modalidad: venta directa. Recibo mi dinero de inmediato.'
+      ].join('\n');
+      enviarWhatsapp(linea);
+    });
+
+    var formConsignar = document.getElementById('formConsignar');
+    formConsignar.addEventListener('submit', function(e){
+      e.preventDefault();
+      var linea = [
+        'Hola RAM Motors, quiero consignar mi auto:',
+        '',
+        'Marca: ' + valor(formConsignar, 'cMarca'),
+        'Modelo: ' + valor(formConsignar, 'cModelo'),
+        'Versión: ' + valor(formConsignar, 'cVersion'),
+        'Caja: ' + valor(formConsignar, 'cCaja'),
+        'Kilometraje: ' + numero(valor(formConsignar, 'cKm'), ' km'),
+        'Precio piso que quiero recibir: $' + numero(valor(formConsignar, 'cPrecio')),
+        '',
+        'Modalidad: consignación. Comparado a la compra, hay que esperar a que se venda, pero me ahorro estar mostrando el vehículo y la posibilidad de estafa es 0%.'
+      ].join('\n');
+      enviarWhatsapp(linea);
+    });
+  })();
+  </script>
 </body>
 </html>
