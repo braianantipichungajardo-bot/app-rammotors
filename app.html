@@ -547,7 +547,7 @@
   font-weight:800;font-size:13px;padding:13px 18px;border-radius:14px;box-shadow:0 10px 24px rgba(37,211,102,.18)}
 
 /* Cabecera de filtros más compacta y con mejor jerarquía */
-header{padding:16px 18px;background:rgba(16,17,20,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header{padding:16px 18px;padding-top:calc(16px + env(safe-area-inset-top));background:#101114;border-bottom:1px solid var(--line)}
 header h1{font-size:21px;letter-spacing:-.02em}
 header .sub{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--texto2)}
 .buscador{margin-bottom:12px}
@@ -599,7 +599,7 @@ main{padding:18px}
 #lista.grid4 .card .foto{aspect-ratio:4/3}
 
 /* Ficha y navegación */
-.bottom-nav{background:rgba(16,17,20,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.bottom-nav{background:#101114;border-top:1px solid var(--line)}
 .bottom-nav button.activo{color:var(--rojo2);background:rgba(229,9,20,.12);border-radius:14px}
 .btn-accion,.btn-guardar{background:var(--card2);border:1px solid var(--line);border-radius:15px;font-weight:800}
 .fila-accion-principal #btnConsultarWhatsapp{background:var(--verde)!important;color:#08120b!important;border-radius:15px!important}
