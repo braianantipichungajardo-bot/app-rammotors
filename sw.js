@@ -1,4 +1,4 @@
-const CACHE_NAME = "ram-motors-cache-v3";
+const CACHE_NAME = "ram-motors-cache-v2";
 const ASSETS = ["./", "./index.html", "./app.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -18,7 +18,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request, { cache: "no-store" })
+    fetch(event.request)
       .then((resp) => {
         const copia = resp.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copia));
