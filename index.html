@@ -196,6 +196,27 @@
     .campo input:focus,.campo select:focus{outline:none;border-color:var(--red-soft)}
     .form-card .btn{margin-top:auto;width:100%}
 
+    .procesos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+    .proceso{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:22px;
+    }
+    .proceso h3{margin:0 0 6px;font-size:18px;line-height:1.2}
+    .proceso ol{list-style:none;padding:0;margin:16px 0 0}
+    .proceso li{
+      position:relative;padding-left:38px;margin:0 0 13px;
+      color:var(--muted);font-size:13.5px;line-height:1.5;
+    }
+    .proceso li:last-child{margin-bottom:0;color:var(--text)}
+    .proceso li::before{
+      counter-increment:paso;content:counter(paso);
+      position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+      display:grid;place-items:center;font-size:12px;font-weight:850;
+      background:rgba(229,9,20,.14);color:var(--red-soft);
+      border:1px solid rgba(229,9,20,.35);
+    }
+    .proceso ol{counter-reset:paso}
+
     .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
     .contact-list{display:grid;gap:12px;margin-top:20px}
     .contact-item{
@@ -220,7 +241,7 @@
 
     @media (max-width:900px){
       .hero-grid,.contact,.vender-grid{grid-template-columns:1fr}
-      .cards,.grid-3,.steps{grid-template-columns:repeat(2,1fr)}
+      .cards,.grid-3,.steps,.procesos{grid-template-columns:repeat(2,1fr)}
       .band{flex-direction:column;align-items:flex-start}
       .nav nav{display:none}
     }
@@ -231,7 +252,7 @@
       .nav-cta .btn-ghost{display:none}
       .nav-cta .btn{padding:9px 12px;font-size:13px}
       .hero{padding:46px 0 40px}
-      .cards,.grid-3,.steps,.form-grid{grid-template-columns:1fr}
+      .cards,.grid-3,.steps,.procesos,.form-grid{grid-template-columns:1fr}
       .band{padding:26px}
       .section{padding:50px 0}
       .section-head{align-items:flex-start;flex-direction:column}
@@ -474,6 +495,55 @@
             <button class="btn btn-wa" type="submit">Enviar consignación por WhatsApp</button>
           </form>
         </div>
+
+        <div style="margin-top:36px">
+          <p class="kicker">Cómo funciona cada opción</p>
+          <h2>Elige el camino que mejor te sirva</h2>
+          <p class="sub">Tres formas de entregar tu vehículo. Todas terminan con pago inmediato por transferencia electrónica una vez cerrada la operación.</p>
+
+          <div class="procesos">
+            <article class="proceso">
+              <h3>💵 Compra directa</h3>
+              <p class="ventaja">Recibe tu dinero de inmediato.</p>
+              <ol>
+                <li>Envía la información solicitada y fotos de tu vehículo.</li>
+                <li>Recibes un precio previo, sujeto a revisión.</li>
+                <li>Lleva tu vehículo a inspección.</li>
+                <li>Confirmamos el precio final de toma.</li>
+                <li>Firma del contrato y pago inmediato por transferencia electrónica.</li>
+              </ol>
+            </article>
+
+            <article class="proceso">
+              <h3>🏢 Consignación física</h3>
+              <p class="ventaja">Te ahorras mostrar el vehículo. Posibilidad de estafa: 0%.</p>
+              <ol>
+                <li>Envía la información solicitada y fotos de tu vehículo.</li>
+                <li>Confirmamos si podemos venderlo al piso que quieres recibir.</li>
+                <li>Lleva tu vehículo al local para inspección.</li>
+                <li>Confirmamos que podemos venderlo.</li>
+                <li>Deja tu vehículo en nuestro local.</li>
+                <li>Una vez vendido, firma del contrato y pago inmediato por transferencia electrónica.</li>
+              </ol>
+            </article>
+
+            <article class="proceso">
+              <h3>🚗 Consignación virtual</h3>
+              <p class="ventaja">Sigue usando tu vehículo mientras lo vendemos. Posibilidad de estafa: 0%.</p>
+              <ol>
+                <li>Envía la información solicitada y fotos de tu vehículo.</li>
+                <li>Confirmamos si podemos venderlo al piso que quieres recibir.</li>
+                <li>Lleva tu vehículo al local para inspección.</li>
+                <li>Confirmamos que podemos venderlo.</li>
+                <li>Deja tu vehículo en el local solo para tomar las fotos correspondientes.</li>
+                <li>Llévatelo y sigue usándolo mientras tanto.</li>
+                <li>Cuando haya un interesado, te llamamos para que lo traigas lo antes posible.</li>
+                <li>Una vez vendido, firma del contrato y pago inmediato por transferencia electrónica.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+
         <p class="note">Te responderemos por WhatsApp con la evaluación y los siguientes pasos. Ningún formulario publica tus datos por sí solo.</p>
       </div>
     </section>
