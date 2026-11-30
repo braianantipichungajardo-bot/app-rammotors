@@ -157,6 +157,21 @@
     flex:0 0 auto;width:48px;padding:0;font-size:19px;display:flex;
     align-items:center;justify-content:center;
   }
+  /* Panel para compartir el auto (se usa si el celular no tiene cuadro nativo) */
+  #panelCompartir{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);
+    border-top:1px solid var(--borde);border-radius:16px 16px 0 0;
+    padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 40px rgba(0,0,0,.6);display:none;}
+  #panelCompartir.activo{display:block;}
+  #panelCompartir .pc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  #panelCompartir .pc-titulo{font-size:16px;font-weight:800;}
+  #panelCompartir .pc-cerrar{background:none;border:0;color:var(--texto);font-size:24px;line-height:1;padding:0 4px;}
+  #panelCompartir .pc-auto{font-size:12px;color:var(--texto2);margin:4px 0 12px;}
+  #panelCompartir .pc-opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  #panelCompartir .pc-op{background:var(--card2);border:1px solid var(--borde);border-radius:12px;
+    padding:12px 6px;color:var(--texto);font-size:12px;text-align:center;cursor:pointer;}
+  #panelCompartir .pc-op .pc-ico{display:block;font-size:22px;margin-bottom:6px;}
+  #panelCompartir .pc-op:hover{border-color:var(--rojo);}
 
   /* Modal de texto para publicar */
   #modalTexto{position:fixed;inset:0;background:var(--bg);z-index:35;display:none;flex-direction:column;
@@ -766,7 +781,7 @@ main{padding:18px}
       <button class="btn-accion" id="btnConsultarWhatsapp" style="background:#25D366;color:#0a0a0a;font-weight:800;line-height:1.3;">💬 Consultar por este vehículo<br><span style="font-size:11px;font-weight:600;opacity:.75;">Contactar con ejecutivo</span></button>
       <button class="btn-accion" id="btnCotizarApp" style="background:var(--rojo);color:#fff;font-weight:800;">📄 Generar cotización</button>
       <button class="btn-accion btn-icono" id="btnDescargarFotos" title="Descargar todas las fotos">⬇</button>
-      <button class="btn-accion btn-icono" id="btnCompartirAuto" title="Compartir este vehículo">🔗</button>
+      <button class="btn-accion btn-icono" id="btnCompartirAuto" title="Compartir este vehículo" aria-label="Compartir este vehículo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg></button>
     </div>
 
     <div class="confianza" id="bloqueConfianza">
@@ -1678,16 +1693,77 @@ document.getElementById('btnConsultarWhatsapp').addEventListener('click', ()=>{
   consultarPorWhatsapp(detalleActual);
 });
 
-document.getElementById('btnCompartirAuto').addEventListener('click', ()=>{
+document.getElementById('btnCompartirAuto').addEventListener('click', async ()=>{
   if (!detalleActual) return;
   var base = location.href.split('?')[0].split('#')[0];
   var pat = detalleActual.patente || detalleActual.id || '';
   var url = base + '?auto=' + encodeURIComponent(pat);
-  var texto = 'Hola RAM Motors, me interesa este auto: ' +
-    [detalleActual.marca, detalleActual.modelo, detalleActual.version,
-     detalleActual.anio ? String(detalleActual.anio) : ''].filter(Boolean).join(' ') +
-    '\n' + url;
-  window.open('https://wa.me/56975521258?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  var nombre = [detalleActual.marca, detalleActual.modelo, detalleActual.version,
+    detalleActual.anio ? String(detalleActual.anio) : ''].filter(Boolean).join(' ');
+  var titulo = nombre || 'Auto en RAM Motors';
+  var texto = 'Mira este auto disponible en RAM Motors: ' + nombre +
+    (pat ? ' · Patente ' + pat : '') + '.';
+  var datos = { url: url, titulo: titulo, texto: texto, mensaje: texto + ' ' + url, pat: pat };
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: titulo, text: texto, url: url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  var panel = document.getElementById('panelCompartir');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'panelCompartir';
+    document.body.appendChild(panel);
+  }
+  panel.innerHTML =
+    '<div class="pc-head"><span class="pc-titulo">Compartir este auto</span>' +
+      '<button class="pc-cerrar" aria-label="Cerrar">×</button></div>' +
+    '<div class="pc-auto"></div>' +
+    '<div class="pc-opciones">' +
+      '<div class="pc-op" data-red="wa"><span class="pc-ico">💬</span>WhatsApp</div>' +
+      '<div class="pc-op" data-red="tg"><span class="pc-ico">✈️</span>Telegram</div>' +
+      '<div class="pc-op" data-red="copiar"><span class="pc-ico">🔗</span>Copiar link</div>' +
+      '<div class="pc-op" data-red="mail"><span class="pc-ico">📧</span>Correo</div>' +
+      '<div class="pc-op" data-red="fb"><span class="pc-ico">f</span>Facebook</div>' +
+      '<div class="pc-op" data-red="x"><span class="pc-ico">𝕏</span>X</div>' +
+    '</div>';
+  panel.querySelector('.pc-auto').textContent = titulo + (pat ? ' · ' + pat : '');
+  panel.querySelector('.pc-cerrar').addEventListener('click', ()=> panel.classList.remove('activo'));
+  panel.querySelectorAll('.pc-op').forEach((op)=>{
+    op.addEventListener('click', ()=>{
+      var red = op.getAttribute('data-red');
+      var u = encodeURIComponent(datos.url);
+      var t = encodeURIComponent(datos.texto);
+      var m = encodeURIComponent(datos.mensaje);
+      var ti = encodeURIComponent(datos.titulo);
+      var destino = '';
+      if (red === 'wa') destino = 'https://wa.me/56975521258?text=' + m;
+      else if (red === 'tg') destino = 'https://t.me/share/url?url=' + u + '&text=' + t;
+      else if (red === 'mail') destino = 'mailto:?subject=' + ti + '&body=' + m;
+      else if (red === 'fb') destino = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+      else if (red === 'x') destino = 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t;
+      if (red === 'copiar') {
+        var marcar = ()=>{
+          var html = op.innerHTML;
+          op.innerHTML = '<span class="pc-ico">✅</span>Copiado';
+          setTimeout(()=>{ op.innerHTML = html; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(datos.url).then(marcar).catch(()=> window.prompt('Copiá este link:', datos.url));
+        } else {
+          window.prompt('Copiá este link:', datos.url);
+        }
+        return;
+      }
+      panel.classList.remove('activo');
+      if (red === 'mail') window.location.href = destino;
+      else if (destino) window.open(destino, '_blank', 'noopener');
+    });
+  });
+  panel.classList.add('activo');
 });
 
 // =====================================================
