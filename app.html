@@ -547,20 +547,6 @@
 :root{--bg:#101114;--bg2:#16181d;--card:#1b1e24;--card2:#242932;--line:#333a45;
   --texto:#f7f8f9;--texto2:#aab3bf;--rojo:#e50914;--rojo2:#ff4d57;--verde:#25d366}
 
-/* Franja de identidad del stock */
-.rm-resumen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
-  padding:26px 24px;background:linear-gradient(120deg,rgba(229,9,20,.22),rgba(37,211,102,.07) 70%),var(--bg2);
-  border-bottom:1px solid var(--line)}
-.rm-resumen .kicker{display:block;color:var(--rojo2);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
-.rm-resumen h2{font-size:24px;line-height:1.15;letter-spacing:-.03em;margin:0 0 6px}
-.rm-resumen p{margin:0;color:var(--texto2);font-size:13px;max-width:520px}
-.rm-resumen .stats{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.rm-resumen .stat{background:rgba(10,11,13,.55);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:110px}
-.rm-resumen .stat b{display:block;font-size:20px;letter-spacing:-.02em}
-.rm-resumen .stat span{font-size:10.5px;color:var(--texto2);text-transform:uppercase;letter-spacing:.08em}
-.rm-wa{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:#08120b;text-decoration:none;
-  font-weight:800;font-size:13px;padding:13px 18px;border-radius:14px;box-shadow:0 10px 24px rgba(37,211,102,.18)}
-
 /* Cabecera de filtros más compacta y con mejor jerarquía */
 header{padding:16px 18px;padding-top:calc(16px + env(safe-area-inset-top));background:#101114;border-bottom:1px solid var(--line)}
 header h1{font-size:21px;letter-spacing:-.02em}
@@ -629,24 +615,8 @@ main{padding:18px}
 .form-card,.item-card,.lead-card-app,.usuario-card,.cotizacion-web-card,.calc-resultado{background:var(--card);border:1px solid var(--line);border-radius:18px}
 #loginOverlay .caja{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 24px}
 @media(min-width:900px){
-  header,.rm-resumen{max-width:1100px;margin-left:auto;margin-right:auto;width:100%}
+  header{max-width:1100px;margin-left:auto;margin-right:auto;width:100%}
   main{max-width:1100px}
-  .rm-resumen{padding:34px 24px}
-}
-@media(max-width:620px){
-  .rm-resumen{padding:22px 20px}
-  .rm-resumen h2{font-size:21px}
-  .rm-resumen .stats{width:100%}
-  .rm-wa{flex:1;justify-content:center}
-}
-
-/* El banner se retrae de forma continua al avanzar hacia abajo */
-.rm-resumen{box-sizing:border-box;overflow:hidden;transform-origin:top center;
-  transition:opacity .12s linear,transform .12s linear,max-height .12s linear,padding .12s linear;
-  will-change:opacity,transform,max-height;}
-.rm-resumen.rm-oculto{pointer-events:none;}
-@media(prefers-reduced-motion:reduce){
-  .rm-resumen{transition:none;}
 }
 
 /* Rango de años: mismo lenguaje visual que el rango de precios */
@@ -740,20 +710,6 @@ main{padding:18px}
     <div class="conteo" id="conteo"></div>
     </div>
   </header>
-<section class="rm-resumen" id="rmResumen">
-  <div>
-    <span class="kicker">Stock disponible · Temuco</span>
-    <h2>Encuentra tu próximo auto con confianza</h2>
-    <p>Vehículos revisados, precios claros y financiamiento disponible. Consulta por WhatsApp y te respondemos rápido.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="rmStatAutos">—</b><span>Vehículos</span></div>
-    <div class="stat"><b id="rmStatDesde">—</b><span>Precio desde</span></div>
-    <div class="stat" id="rmStatFechaBox" style="display:none"><b id="rmStatFecha">—</b><span>Actualizado</span></div>
-    <a class="rm-wa" id="rmWa" href="https://wa.me/56975521258" target="_blank" rel="noopener">💬 Consultar stock</a>
-  </div>
-</section>
-
   <main>
     <aside id="sidebarFiltros"></aside>
     <div id="lista" class="list"></div>
@@ -2341,7 +2297,6 @@ function aplicarRestriccionesRol(){
   // La fecha de actualización del stock es información interna: solo la ve el administrador.
   const veFechaStock = esAdmin();
   document.getElementById('fechaGenerado').style.display = veFechaStock ? '' : 'none';
-  document.getElementById('rmStatFechaBox').style.display = veFechaStock ? '' : 'none';
 
   const puedeCotizar = logueado && (esAdmin() || tienePermiso('generar_cotizacion'));
 
@@ -3238,72 +3193,6 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
   });
 }
-</script>
-<script id="rm-banner-init">
-(function(){
-  try{
-    var d = (typeof DATA !== 'undefined') ? DATA : null;
-    var vs = d && d.vehiculos ? d.vehiculos : [];
-    var precios = vs.map(function(v){ return Number(v.precio) || Number(v.precio_contado) || 0; })
-                    .filter(function(x){ return x > 0; });
-    var min = precios.length ? Math.min.apply(null, precios) : 0;
-    var fmt = function(x){ return '$' + Math.round(x).toLocaleString('es-CL'); };
-    var a = document.getElementById('rmStatAutos');
-    var p = document.getElementById('rmStatDesde');
-    var f = document.getElementById('rmStatFecha');
-    var w = document.getElementById('rmWa');
-    if(a) a.textContent = String(vs.length);
-    if(p) p.textContent = min ? fmt(min) : '—';
-    if(f) f.textContent = d && d.generado ? String(d.generado).split(' ')[0] : '—';
-    if(w) w.href = 'https://wa.me/56975521258?text=' + encodeURIComponent('Hola RAM Motors, quiero ver el stock disponible.');
-  }catch(e){}
-})();
-</script>
-<script id="rm-banner-scroll">
-(function(){
-  try{
-    var b = document.getElementById('rmResumen');
-    var app = document.getElementById('app');
-    var scroller = document.querySelector('main') || window;
-    if(!b || !app || !scroller) return;
-    var h0 = 0;
-    var padV = 26;
-    function visible(){ return getComputedStyle(app).display !== 'none'; }
-    function medirNatural(){
-      if(!visible()) return 0;
-      var prev = b.style.cssText;
-      b.style.cssText = '';
-      b.classList.remove('rm-oculto');
-      var h = Math.round(b.getBoundingClientRect().height);
-      b.style.cssText = prev;
-      if(h > 80){ h0 = h; }
-      return h0;
-    }
-    function actualizar(){
-      if(!visible()) return;
-      if(!h0) medirNatural();
-      if(!h0) return;
-      var y = Math.max(0, Number(scroller.scrollTop || 0) || window.scrollY || 0);
-      var t = Math.min(1, y / Math.max(1, h0 * 0.9));
-      b.style.opacity = String(1 - t);
-      b.style.transform = 'translateY(' + (-t * h0 * 0.55).toFixed(1) + 'px) scaleY(' + (1 - 0.08 * t).toFixed(3) + ')';
-      b.style.maxHeight = Math.round(h0 * (1 - t)) + 'px';
-      b.style.paddingTop = Math.round(padV * (1 - t)) + 'px';
-      b.style.paddingBottom = Math.round(padV * (1 - t)) + 'px';
-      b.style.borderBottomWidth = (t > 0.95 ? '0px' : '1px');
-      b.style.pointerEvents = (t > 0.6 ? 'none' : 'auto');
-      b.classList.toggle('rm-oculto', t > 0.95);
-    }
-    document.addEventListener('click', function(){
-      requestAnimationFrame(function(){ if(!h0) medirNatural(); actualizar(); });
-    }, true);
-    scroller.addEventListener('scroll', actualizar, {passive:true});
-    window.addEventListener('scroll', actualizar, {passive:true});
-    window.addEventListener('resize', function(){ medirNatural(); actualizar(); });
-    medirNatural();
-    actualizar();
-  }catch(e){}
-})();
 </script>
 </body>
 </html>
