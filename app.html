@@ -1085,13 +1085,18 @@ function initFiltros(){
   let ultimoScroll = 0;
   main.addEventListener('scroll', () => {
     const actual = main.scrollTop;
+    // Cerca del final no se pliega/despliega la cabecera: el cambio de alto de la
+    // cabecera cambia el alto útil de la lista y el navegador reajusta el scroll,
+    // lo que con pocos autos provoca saltos y parpadeo.
+    const maxScroll = main.scrollHeight - main.clientHeight;
+    const cercaDelFondo = (maxScroll - actual) < 160;
     if (actual < 40){
       header.classList.remove('compacto'); // arriba del todo: siempre mostrar completo
       if (btnAcceso.dataset.habilitado === '1') btnAcceso.style.display = '';
-    } else if (actual > ultimoScroll + 4){
+    } else if (!cercaDelFondo && actual > ultimoScroll + 4){
       header.classList.add('compacto'); // bajando: esconder filtros
       btnAcceso.style.display = 'none';
-    } else if (actual < ultimoScroll - 4){
+    } else if (!cercaDelFondo && actual < ultimoScroll - 4){
       header.classList.remove('compacto'); // subiendo: mostrar filtros de nuevo
       if (btnAcceso.dataset.habilitado === '1') btnAcceso.style.display = '';
     }
