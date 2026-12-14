@@ -1400,27 +1400,27 @@ function abrirDetalle(v){
   document.getElementById('dPublicado').innerHTML = filaPublicado(v);
 
   let specsHtml = `
-    <div class="spec"><div class="label">A?o</div><div class="valor">${v.anio||'-'}</div></div>
+    <div class="spec"><div class="label">Año</div><div class="valor">${v.anio||'-'}</div></div>
     <div class="spec"><div class="label">Kilometraje</div><div class="valor">${fmtKm(v.km)}</div></div>
     <div class="spec"><div class="label">Combustible</div><div class="valor">${v.combustible||'-'}</div></div>
-    <div class="spec"><div class="label">Transmisi?n</div><div class="valor">${v.transmision||'-'}</div></div>
+    <div class="spec"><div class="label">Transmisión</div><div class="valor">${v.transmision||'-'}</div></div>
     ${(!esAdmin() && tienePermiso('ver_dps')) ? `<div class="spec"><div class="label">DPS</div><div class="valor">${v.dias_stock ?? '-'}</div></div>` : ''}
-    ${v.pie_minimo != null ? `<div class="spec spec-destacado"><div class="label">Pie m?nimo para evaluar</div><div class="valor">${fmtPrecio(v.pie_minimo)}</div></div>` : ''}
-    ${v.pie_instantaneo != null ? `<div class="spec spec-destacado"><div class="label">Pie para instant?neo</div><div class="valor">${fmtPrecio(v.pie_instantaneo)}</div></div>` : ''}
+    ${v.pie_minimo != null ? `<div class="spec spec-destacado"><div class="label">Pie mínimo para evaluar</div><div class="valor">${fmtPrecio(v.pie_minimo)}</div></div>` : ''}
+    ${v.pie_instantaneo != null ? `<div class="spec spec-destacado"><div class="label">Pie para instantáneo</div><div class="valor">${fmtPrecio(v.pie_instantaneo)}</div></div>` : ''}
     ${esAdmin() ? `
     <details class="spec" style="grid-column:1/-1;background:rgba(156,39,176,.10);border:1px solid #9C27B0;">
-      <summary style="cursor:pointer;color:#ce93d8;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center;">Detalle admin (transf./DPS/patente) <span style="font-size:12px;">?</span></summary>
+      <summary style="cursor:pointer;color:#ce93d8;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center;">Detalle admin (transf./DPS/patente) <span style="font-size:12px;">▾</span></summary>
       <div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
         <div><div class="label">Patente</div><div class="valor">${escaparHtml((datosPrivadosApp[v.id_publico] || {}).patente || '-')}</div></div>
         <div><div class="label">DPS</div><div class="valor">${v.dias_stock ?? '-'}</div></div>
         ${(v.precio_contado ? [
-          ['Transferencia cr?dito', costoTransferencia(v.precio)],
-          ['Cr?dito + transferencia incluida', v.precio + costoTransferencia(v.precio)],
+          ['Transferencia crédito', costoTransferencia(v.precio)],
+          ['Crédito + transferencia incluida', v.precio + costoTransferencia(v.precio)],
           ['Transferencia contado', costoTransferencia(v.precio_contado)],
           ['Contado + transferencia incluida', v.precio_contado + costoTransferencia(v.precio_contado)],
         ] : [
-          ['Transferencia precio ?nico', costoTransferencia(v.precio)],
-          ['Precio ?nico + transferencia incluida', v.precio + costoTransferencia(v.precio)],
+          ['Transferencia precio único', costoTransferencia(v.precio)],
+          ['Precio único + transferencia incluida', v.precio + costoTransferencia(v.precio)],
         ]).filter(([,val])=>val).map(([label,val])=>`<div><div class="label">${label}</div><div class="valor">${fmtPrecio(val)}</div></div>`).join('')}
       </div>
     </details>` : ''}
