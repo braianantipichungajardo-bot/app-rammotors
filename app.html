@@ -54,6 +54,7 @@
   .conteo{font-size:12px;color:var(--texto2);margin-top:8px;}
   .fila-filtros{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;}
   .fila-filtros .conteo{margin-top:0;}
+  .fila-filtros .btn-icon{padding:9px 14px;}
   .btn-filtros{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--rojo2);
     color:#fff;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:800;cursor:pointer;}
   .btn-filtros .caret{display:inline-block;transition:transform .2s ease;font-size:11px;color:var(--rojo2);}
@@ -681,16 +682,16 @@ main{padding:0 18px 18px}
     <div id="filtrosColapsables">
     <h1>RAM Motors <span style="color:var(--rojo)">·</span> Stock</h1>
     <div class="sub" id="fechaGenerado" style="display:none">Actualizado: —</div>
-    <div class="buscador">
-      <input id="buscar" type="search" placeholder="Buscar marca, modelo, versión...">
-      <button class="btn-icon" id="btnVista" title="Cambiar vista">▦</button>
-    </div>
     <div class="fila-filtros">
       <button id="btnFiltros" class="btn-filtros" type="button" aria-expanded="false" aria-controls="panelFiltros">Filtros <span class="caret">▾</span></button>
       <button id="btnLimpiarFiltrosApp" class="btn-borrar-filtros" type="button">Borrar filtros</button>
+      <button class="btn-icon" id="btnVista" title="Cambiar vista">▦</button>
       <div class="conteo" id="conteo"></div>
     </div>
     <div id="panelFiltros" class="panel-filtros">
+      <div class="buscador">
+        <input id="buscar" type="search" placeholder="Buscar marca, modelo, versión...">
+      </div>
       <div class="filtros-row">
         <select id="fMarca"><option value="">Marca: Todas</option></select>
         <select id="fCombustible"><option value="">Combustible: Todos</option></select>
