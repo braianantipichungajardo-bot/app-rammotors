@@ -1086,33 +1086,10 @@ function initFiltros(){
   poblarSelect('fTransmision', vehiculos.map(v=>v.transmision));
 }
 
-// Al bajar en la lista de autos, se esconden los filtros para ver más tarjetas;
-// al subir de nuevo, vuelven a aparecer.
-(function(){
-  const main = document.querySelector('#app main');
-  const header = document.querySelector('#app header');
-  const btnAcceso = document.getElementById('btnCambiarAcceso');
-  let ultimoScroll = 0;
-  main.addEventListener('scroll', () => {
-    const actual = main.scrollTop;
-    // Cerca del final no se pliega/despliega la cabecera: el cambio de alto de la
-    // cabecera cambia el alto útil de la lista y el navegador reajusta el scroll,
-    // lo que con pocos autos provoca saltos y parpadeo.
-    const maxScroll = main.scrollHeight - main.clientHeight;
-    const cercaDelFondo = (maxScroll - actual) < 160;
-    if (actual < 40){
-      header.classList.remove('compacto'); // arriba del todo: siempre mostrar completo
-      if (btnAcceso.dataset.habilitado === '1') btnAcceso.style.display = '';
-    } else if (!cercaDelFondo && actual > ultimoScroll + 4){
-      header.classList.add('compacto'); // bajando: esconder filtros
-      btnAcceso.style.display = 'none';
-    } else if (!cercaDelFondo && actual < ultimoScroll - 4){
-      header.classList.remove('compacto'); // subiendo: mostrar filtros de nuevo
-      if (btnAcceso.dataset.habilitado === '1') btnAcceso.style.display = '';
-    }
-    ultimoScroll = actual;
-  }, {passive: true});
-})();
+// La cabecera con filtros ya no se pliega/despliega sola al hacer scroll:
+// al cambiar su alto cambia el área visible de la lista y, con pocos autos,
+// el navegador reajusta el scroll y la lista salta (parece que vuelve hacia arriba).
+// Se mantiene siempre visible para que el desplazamiento sea estable.
 
 function aplicarFiltros(){
   const texto = document.getElementById('buscar').value.trim().toUpperCase();
