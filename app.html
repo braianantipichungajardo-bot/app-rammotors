@@ -43,9 +43,10 @@
   .buscador input::placeholder{color:var(--texto2);}
   .btn-icon{background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:0 12px;color:var(--texto);font-size:16px;display:flex;align-items:center;justify-content:center;}
 
-  .filtros-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
-  .filtros-row::-webkit-scrollbar{display:none;}
-  .filtros-row select{background:var(--card);border:1px solid var(--borde);border-radius:20px;padding:7px 10px;color:var(--texto);font-size:12.5px;white-space:nowrap;flex:0 0 auto;max-width:130px;}
+  /* Fila de filtros: grilla que se acomoda sola (2 columnas en celular, sin deslizar de lado) */
+  .filtros-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding-bottom:2px;}
+  .filtros-row select{background:var(--card);border:1px solid var(--borde);border-radius:20px;padding:7px 10px;color:var(--texto);font-size:12.5px;white-space:nowrap;width:100%;min-width:0;max-width:100%;}
+  .filtros-row button{grid-column:1/-1;width:100%;}
 
   .precio-row{display:flex;gap:8px;margin-top:8px;}
   .precio-row input{width:100%;background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:8px 10px;color:var(--texto);font-size:13px;}
@@ -708,8 +709,8 @@ main{padding:0 18px 18px}
           <option value="Tradicional">Tradicional</option>
         </select>
         <select id="fOrden">
-          <option value="precio_asc">Precio: menor a mayor</option>
-          <option value="precio_desc">Precio: mayor a menor</option>
+          <option value="precio_asc">Orden: menor a mayor</option>
+          <option value="precio_desc">Orden: mayor a menor</option>
           <option value="alfabetico">Alfabético (A-Z)</option>
           <option value="km_asc">Kilometraje: menor a mayor</option>
           <option value="dias_desc">Más nuevos primero</option>
@@ -1304,7 +1305,11 @@ function restaurarPrefs(){
     if (p.fTransmision) document.getElementById('fTransmision').value = p.fTransmision;
     if (p.fPropiedad) document.getElementById('fPropiedad').value = p.fPropiedad;
     if (p.fOrigen) document.getElementById('fOrigen').value = p.fOrigen;
-    if (p.fOrden) document.getElementById('fOrden').value = p.fOrden;
+    if (p.fOrden) {
+      const selOrdenPref = document.getElementById('fOrden');
+      selOrdenPref.value = p.fOrden;
+      if (!selOrdenPref.value) selOrdenPref.value = 'precio_asc';
+    }
     if (p.precioMin) document.getElementById('precioMin').value = p.precioMin;
     if (p.precioMax) document.getElementById('precioMax').value = p.precioMax;
     if (p.fAnioMin) document.getElementById('fAnioMin').value = p.fAnioMin;
@@ -2285,6 +2290,10 @@ async function entrarComoInvitadoApp(){
   localStorage.setItem("rm_auth_rol", "invitado");
 }
 
+const OPCIONES_ORDEN_FILTRO = Array.from(document.getElementById('fOrden').options).map(o => ({
+  value: o.value, texto: o.textContent, dps: o.classList.contains('opcion-orden-dps')
+}));
+
 function aplicarRestriccionesRol(){
   const navClientes = document.getElementById('navClientes');
   const navLeads = document.getElementById('navLeads');
@@ -2331,13 +2340,18 @@ function aplicarRestriccionesRol(){
     aplicarFiltros();
   }
   const puedeVerDps = esAdmin() || tienePermiso('ver_dps');
-  document.querySelectorAll('.opcion-orden-dps').forEach(op => {
-    op.style.display = puedeVerDps ? '' : 'none';
-    if (!puedeVerDps && op.selected){
-      document.getElementById('fOrden').value = 'precio_asc';
-      aplicarFiltros();
-    }
-  });
+  // Para invitados (sin permiso ver_dps) las opciones de orden por DPS se quitan del DOM:
+  // ocultarlas con CSS no basta en algunos navegadores móviles.
+  const selOrden = document.getElementById('fOrden');
+  const valorOrdenActual = selOrden.value;
+  const opcionesVisibles = OPCIONES_ORDEN_FILTRO.filter(o => puedeVerDps || !o.dps);
+  if (selOrden.options.length !== opcionesVisibles.length) {
+    selOrden.innerHTML = opcionesVisibles.map(o =>
+      `<option value="${o.value}"${o.dps ? ' class="opcion-orden-dps"' : ''}>${o.texto}</option>`
+    ).join('');
+    selOrden.value = opcionesVisibles.some(o => o.value === valorOrdenActual) ? valorOrdenActual : 'precio_asc';
+    if (valorOrdenActual && selOrden.value !== valorOrdenActual) aplicarFiltros();
+  }
 
   document.getElementById('detalle').classList.toggle('no-copiar', !logueado);
 }
