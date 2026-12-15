@@ -34,7 +34,7 @@
   header h1{margin:0 0 2px;font-size:19px;font-weight:800;letter-spacing:.3px;}
   header .sub{font-size:11.5px;color:var(--texto2);margin-bottom:10px;}
 
-  #filtrosColapsables{max-height:520px;opacity:1;overflow:hidden;transition:max-height .28s ease,opacity .2s ease;}
+  #filtrosColapsables{max-height:none;overflow:visible;}
   header.compacto #filtrosColapsables{max-height:0;opacity:0;}
   header.compacto{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px;}
 
@@ -52,6 +52,15 @@
   .precio-row span{color:var(--texto2);align-self:center;font-size:12px;}
 
   .conteo{font-size:12px;color:var(--texto2);margin-top:8px;}
+  .fila-filtros{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;}
+  .fila-filtros .conteo{margin-top:0;}
+  .btn-filtros{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--rojo2);
+    color:#fff;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:800;cursor:pointer;}
+  .btn-filtros .caret{display:inline-block;transition:transform .2s ease;font-size:11px;color:var(--rojo2);}
+  .btn-filtros.abierto{background:var(--rojo);border-color:var(--rojo);}
+  .btn-filtros.abierto .caret{transform:rotate(180deg);color:#fff;}
+  #panelFiltros{display:none;margin-top:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;}
+  #panelFiltros.abierto{display:block;}
 
   main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;}
   #lista.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
@@ -431,6 +440,8 @@
        — en escritorio también conviene, porque ocupan bastante alto cuando están abiertos. */
     .filtros-row select{max-width: none;}
     .precio-row{max-width: 420px;}
+    #panelFiltros .filtros-row{flex-wrap:wrap;overflow-x:visible;}
+    #panelFiltros .precio-row{max-width:none;}
 
     /* Sidebar de filtros: los mismos controles de siempre, pero apilados a la izquierda
        en vez de en una fila horizontal arriba de la grilla (los movemos ahí con JS). */
@@ -671,50 +682,54 @@ main{padding:0 18px 18px}
       <input id="buscar" type="search" placeholder="Buscar marca, modelo, versión...">
       <button class="btn-icon" id="btnVista" title="Cambiar vista">▦</button>
     </div>
-    <div class="filtros-row">
-      <select id="fMarca"><option value="">Marca: Todas</option></select>
-      <select id="fCombustible"><option value="">Combustible: Todos</option></select>
-      <select id="fTransmision"><option value="">Transmisión: Todas</option></select>
-      <select id="fPropiedad">
-        <option value="">Propiedad: Todas</option>
-        <option value="propio">Propio</option>
-        <option value="consignado">Consignado</option>
-        <option value="consignado_virtual">Consignado Virtual</option>
-      </select>
-      <select id="fOrigen">
-        <option value="">Origen: Todos</option>
-        <option value="China">China</option>
-        <option value="Tradicional">Tradicional</option>
-      </select>
-      <select id="fOrden">
-        <option value="precio_asc">Precio: menor a mayor</option>
-        <option value="precio_desc">Precio: mayor a menor</option>
-        <option value="alfabetico">Alfabético (A-Z)</option>
-        <option value="km_asc">Kilometraje: menor a mayor</option>
-        <option value="dias_desc">Más nuevos primero</option>
-        <option value="dps_asc" class="opcion-orden-dps">DPS: menor a mayor</option>
-        <option value="dps_desc" class="opcion-orden-dps">DPS: mayor a menor</option>
-      </select>
-      <button id="btnLimpiarFiltrosApp" style="background:var(--card);border:1px solid var(--borde);border-radius:20px;
-        padding:7px 12px;color:var(--texto);font-size:12.5px;white-space:nowrap;flex:0 0 auto;">✕ Limpiar filtros</button>
-      <button id="btnCatalogoApp" style="display:none;background:var(--rojo);border:1px solid var(--rojo);border-radius:20px;
-        padding:7px 12px;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;flex:0 0 auto;">📄 Catálogo</button>
+    <div class="fila-filtros">
+      <button id="btnFiltros" class="btn-filtros" type="button" aria-expanded="false" aria-controls="panelFiltros">Filtros <span class="caret">▾</span></button>
+      <div class="conteo" id="conteo"></div>
     </div>
-    <div class="precio-row">
-      <input id="precioMin" type="number" inputmode="numeric" placeholder="Precio mín.">
-      <span>—</span>
-      <input id="precioMax" type="number" inputmode="numeric" placeholder="Precio máx.">
+    <div id="panelFiltros" class="panel-filtros">
+      <div class="filtros-row">
+        <select id="fMarca"><option value="">Marca: Todas</option></select>
+        <select id="fCombustible"><option value="">Combustible: Todos</option></select>
+        <select id="fTransmision"><option value="">Transmisión: Todas</option></select>
+        <select id="fPropiedad">
+          <option value="">Propiedad: Todas</option>
+          <option value="propio">Propio</option>
+          <option value="consignado">Consignado</option>
+          <option value="consignado_virtual">Consignado Virtual</option>
+        </select>
+        <select id="fOrigen">
+          <option value="">Origen: Todos</option>
+          <option value="China">China</option>
+          <option value="Tradicional">Tradicional</option>
+        </select>
+        <select id="fOrden">
+          <option value="precio_asc">Precio: menor a mayor</option>
+          <option value="precio_desc">Precio: mayor a menor</option>
+          <option value="alfabetico">Alfabético (A-Z)</option>
+          <option value="km_asc">Kilometraje: menor a mayor</option>
+          <option value="dias_desc">Más nuevos primero</option>
+          <option value="dps_asc" class="opcion-orden-dps">DPS: menor a mayor</option>
+          <option value="dps_desc" class="opcion-orden-dps">DPS: mayor a menor</option>
+        </select>
+        <button id="btnLimpiarFiltrosApp" style="background:var(--card);border:1px solid var(--borde);border-radius:20px;
+          padding:7px 12px;color:var(--texto);font-size:12.5px;white-space:nowrap;flex:0 0 auto;">✕ Limpiar filtros</button>
+        <button id="btnCatalogoApp" style="display:none;background:var(--rojo);border:1px solid var(--rojo);border-radius:20px;
+          padding:7px 12px;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;flex:0 0 auto;">📄 Catálogo</button>
+      </div>
+      <div class="precio-row">
+        <input id="precioMin" type="number" inputmode="numeric" placeholder="Precio mín.">
+        <span>—</span>
+        <input id="precioMax" type="number" inputmode="numeric" placeholder="Precio máx.">
+      </div>
+      <div class="anio-row" id="anioRow">
+        <input id="fAnioMin" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Año mín. ej. 2018">
+        <span>—</span>
+        <input id="fAnioMax" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Año máx. ej. 2023">
+      </div>
     </div>
-    <div class="anio-row" id="anioRow">
-      <input id="fAnioMin" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Año mín. ej. 2018">
-      <span>—</span>
-      <input id="fAnioMax" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Año máx. ej. 2023">
-    </div>
-    <div class="conteo" id="conteo"></div>
     </div>
   </header>
   <main>
-    <aside id="sidebarFiltros"></aside>
     <div id="lista" class="list"></div>
   </main>
 </div>
@@ -1330,30 +1345,18 @@ document.getElementById('btnCatalogoApp').addEventListener('click', async () => 
   btn.disabled = false;
 });
 
-// --- Sidebar de filtros en escritorio: mueve los mismos controles (sin duplicarlos)
-// entre la fila horizontal de arriba (móvil/tablet) y el panel lateral (escritorio). ---
-function reubicarFiltros(){
-  const filtrosRow = document.querySelector('.filtros-row');
-  const precioRow = document.querySelector('.precio-row');
-  const anioRow = document.getElementById('anioRow');
-  const sidebar = document.getElementById('sidebarFiltros');
-  const conteo = document.getElementById('conteo');
-  if (!filtrosRow || !precioRow || !anioRow || !sidebar || !conteo) return;
-  const esEscritorio = window.innerWidth >= 900;
-  if (esEscritorio && filtrosRow.parentElement !== sidebar){
-    sidebar.appendChild(filtrosRow);
-    sidebar.appendChild(precioRow);
-    sidebar.appendChild(anioRow);
-    sidebar.classList.add('con-filtros');
-  } else if (!esEscritorio && filtrosRow.parentElement === sidebar){
-    conteo.parentElement.insertBefore(filtrosRow, conteo);
-    conteo.parentElement.insertBefore(precioRow, conteo);
-    conteo.parentElement.insertBefore(anioRow, conteo);
-    sidebar.classList.remove('con-filtros');
-  }
-}
-window.addEventListener('resize', reubicarFiltros);
-reubicarFiltros();
+// --- Botón "Filtros": el panel de filtros parte cerrado y se despliega solo al presionarlo ---
+(function(){
+  const btn = document.getElementById('btnFiltros');
+  const panel = document.getElementById('panelFiltros');
+  if (!btn || !panel) return;
+  btn.addEventListener('click', () => {
+    const abierto = !panel.classList.contains('abierto');
+    panel.classList.toggle('abierto', abierto);
+    btn.classList.toggle('abierto', abierto);
+    btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+})();
 
 // --- Detalle / carrusel ---
 function abrirDetalle(v){
