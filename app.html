@@ -44,8 +44,9 @@
   .btn-icon{background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:0 12px;color:var(--texto);font-size:16px;display:flex;align-items:center;justify-content:center;}
 
   /* Fila de filtros: grilla que se acomoda sola (2 columnas en celular, sin deslizar de lado) */
-  .filtros-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding-bottom:2px;}
+  .filtros-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;padding-bottom:2px;}
   .filtros-row select{background:var(--card);border:1px solid var(--borde);border-radius:20px;padding:7px 10px;color:var(--texto);font-size:12.5px;white-space:nowrap;width:100%;min-width:0;max-width:100%;}
+  #panelFiltros .filtros-row select{font-size:12px!important;padding:7px 8px;}
   .filtros-row button{grid-column:1/-1;width:100%;}
 
   .precio-row{display:flex;gap:8px;margin-top:8px;}
